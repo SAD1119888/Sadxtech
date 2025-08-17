@@ -1,0 +1,167 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WhatsApp Tools - Sad Network</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: monospace;
+      background: radial-gradient(circle at top, #000428, #004e92);
+      color: #00ffcc;
+    }header {
+  background: #000;
+  padding: 10px 20px;
+  text-align: center;
+  border-bottom: 1px solid #00ffcc;
+}
+
+.tabs {
+  display: flex;
+  justify-content: center;
+  background: #001f3f;
+  padding: 10px 0;
+}
+
+.tab {
+  padding: 10px 20px;
+  margin: 0 5px;
+  background: #003366;
+  color: #00ffcc;
+  border: 1px solid #00ffcc;
+  cursor: pointer;
+  border-radius: 5px;
+  transition: 0.3s;
+}
+
+.tab.active {
+  background: #00ffcc;
+  color: #000;
+}
+
+.slide {
+  display: none;
+  padding: 20px;
+}
+
+.slide.active {
+  display: block;
+  animation: fadeIn 0.4s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+select, textarea, button {
+  margin: 10px 0;
+  padding: 10px;
+  width: 100%;
+  border-radius: 5px;
+  border: 1px solid #00ffcc;
+  background: #001f3f;
+  color: #00ffcc;
+}
+
+button:hover {
+  background: #00ffcc;
+  color: #000;
+}
+
+  </style>
+</head>
+<body>
+  <header>
+    <h1>SAD Network WhatsApp Tools</h1>
+  </header>
+  <div class="tabs">
+    <div class="tab active" onclick="showSlide('report')">📢 Abuse Report</div>
+    <div class="tab" onclick="showSlide('unban')">🔓 Unban Request</div>
+  </div>  <div id="report-section" class="slide active">
+    <h2>WhatsApp Abuse Report Generator</h2>
+    <p>⚠️ Select language and generate abuse message.</p><select id="lang">
+  <option value="en">English</option>
+  <option value="hi">Hindi</option>
+  <option value="ar">Arabic</option>
+  <option value="si">Sinhala</option>
+</select>
+
+<textarea id="abuse-output" rows="6" readonly placeholder="Your abuse report message will appear here..."></textarea>
+<button onclick="generateAbuseReport()">Generate Report</button>
+
+  </div>  <div id="unban-section" class="slide">
+    <h2>WhatsApp Unban/Ban Request Generator</h2>
+    <p>🔓 Select reason and generate appeal message.</p><select id="reason">
+  <option value="unfair">My account was banned unfairly</option>
+  <option value="mistake">It was a mistake</option>
+  <option value="recovery">I want to recover my account</option>
+  <option value="business">My business relies on WhatsApp</option>
+</select>
+
+<textarea id="unban-output" rows="6" readonly placeholder="Your unban/appeal message will appear here..."></textarea>
+<button onclick="generateUnbanAppeal()">Generate Unban Appeal</button>
+
+  </div>  <script>
+    const tabs = document.querySelectorAll(".tab");
+    const slides = {
+      report: document.getElementById("report-section"),
+      unban: document.getElementById("unban-section")
+    };
+
+    function showSlide(section) {
+      for (const key in slides) {
+        slides[key].classList.remove("active");
+      }
+      for (const tab of tabs) tab.classList.remove("active");
+      document.querySelector(`.tab[onclick*='${section}']`).classList.add("active");
+      slides[section].classList.add("active");
+    }
+
+    const abuseTemplates = [
+      "This number is involved in spamming and violating WhatsApp's terms.",
+      "This user sends fraudulent links and impersonates others.",
+      "They repeatedly harass people in groups and DMs.",
+      "Involved in suspicious activities and spreading malware.",
+      "This account is sharing inappropriate and harmful content."
+    ];
+
+    const unbanTemplates = {
+      unfair: [
+        "My account was wrongly banned. Kindly review the situation.",
+        "I believe this was an error. Please reinstate my WhatsApp.",
+        "No violation was committed. Kindly verify my case."
+      ],
+      mistake: [
+        "It was a mistake. I promise to follow the rules moving forward.",
+        "I may have made an error unknowingly. Kindly restore my account."
+      ],
+      recovery: [
+        "Please help me recover my banned WhatsApp account.",
+        "I wish to appeal the ban and recover my access."
+      ],
+      business: [
+        "This number is essential to my business operations. Please review.",
+        "Losing WhatsApp has hurt my business. Kindly consider reinstating."
+      ]
+    };
+
+    function generateAbuseReport() {
+      const lang = document.getElementById("lang").value;
+      const message = abuseTemplates[Math.floor(Math.random() * abuseTemplates.length)];
+      let translated = message;
+
+      if (lang === "hi") translated = "यह नंबर व्हाट्सएप नियमों का उल्लंघन कर रहा है। कृपया कार्रवाई करें।";
+      if (lang === "ar") translated = "هذا الرقم ينتهك شروط WhatsApp. يرجى اتخاذ إجراء.";
+      if (lang === "si") translated = "මෙම අංකය WhatsApp රීති උල්ලංඝනය කරයි. කරුණාකර ක්‍රියාත්මක වන්න.";
+
+      document.getElementById("abuse-output").value = translated;
+    }
+
+    function generateUnbanAppeal() {
+      const reason = document.getElementById("reason").value;
+      const message = unbanTemplates[reason][Math.floor(Math.random() * unbanTemplates[reason].length)];
+      document.getElementById("unban-output").value = message;
+    }
+  </script></body>
+</html>
